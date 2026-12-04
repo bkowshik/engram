@@ -35,7 +35,12 @@ def make_dark(svg: str) -> str:
     return svg[:start] + DARK_OPEN + svg[start:end] + "</g>" + svg[end:]
 
 
-for light in sorted(ROOT.rglob("*.excalidraw.svg")):
-    dark = light.with_name(light.name.removesuffix(".excalidraw.svg") + "-dark.svg")
-    dark.write_text(make_dark(light.read_text(encoding="utf-8")), encoding="utf-8")
-    print(dark.relative_to(ROOT))
+def dark_path(light: str) -> str:
+    return light.removesuffix(".excalidraw.svg") + "-dark.svg"
+
+
+if __name__ == "__main__":
+    for light in sorted(ROOT.rglob("*.excalidraw.svg")):
+        dark = Path(dark_path(str(light)))
+        dark.write_text(make_dark(light.read_text(encoding="utf-8")), encoding="utf-8")
+        print(dark.relative_to(ROOT))
